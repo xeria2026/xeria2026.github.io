@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>徐蕊 · 个人档案 | 技能 / 目标 / 同行的人</title>
+<meta name="description" content="徐蕊的个人档案：武汉大学电气与自动化学院，GPA 3.87/4.0，正在找工业自动化方向的技术实习。">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* ========== 设计令牌 ========== */
+:root{
+  --paper:#E7EBE5;
+  --paper-lift:#F3F5EF;
+  --card:#FBFCF8;
+  --ink:#16211D;
+  --ink-soft:#59645D;
+  --rule:rgba(22,33,29,.13);
+  --pcb:#1E6B4F;
+  --signal:#C1662A;
+  --marker:#DDE4A6;
+  --serif:'Noto Serif SC','Songti SC','SimSun',serif;
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --mono:'JetBrains Mono','Consolas','SFMono-Regular',monospace;
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.85;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(rgba(22,33,29,.042) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(22,33,29,.042) 1px,transparent 1px),
+    linear-gradient(rgba(22,33,29,.065) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(22,33,29,.065) 1px,transparent 1px);
+  background-size:28px 28px,28px 28px,140px 140px,140px 140px;
+  -webkit-font-smoothing:antialiased;
+}
+
+:focus-visible{outline:2px solid var(--pcb);outline-offset:3px;}
+
+/* ========== 装订脊（滚动进度） ========== */
+.spine{position:fixed;left:0;top:0;bottom:0;width:4px;z-index:50;background:rgba(22,33,29,.07);pointer-events:none;}
+.spine i{display:block;width:100%;height:100%;background:var(--pcb);transform:scaleY(0);transform-origin:0 0;}
+
+/* ========== 页码 ========== */
+.pager{
+  position:fixed;right:18px;bottom:18px;z-index:60;
+  display:flex;align-items:baseline;gap:4px;
+  padding:7px 11px 6px;
+  background:rgba(251,252,248,.92);
+  border:1px solid var(--rule);
+  border-radius:2px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  color:var(--ink-soft);
+  pointer-events:none;
+}
+.pager b{font-size:13px;font-weight:700;color:var(--pcb);}
+
+/* ========== 总体骨架 ========== */
+.shell{
+  max-width:1460px;margin:0 auto;
+  padding:0 clamp(20px,3.4vw,64px);
+  display:grid;
+  grid-template-columns:280px minmax(0,1fr);
+  gap:clamp(28px,5vw,88px);
+  align-items:start;
+}
+
+/* ========== 左侧档案栏 ========== */
+.rail{position:sticky;top:0;align-self:start;padding:clamp(30px,6vh,64px) 0 44px;}
+.rail-eyebrow{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;
+  color:var(--pcb);text-transform:uppercase;margin-bottom:14px;
+}
+.rail-title{
+  font-family:var(--serif);font-size:34px;font-weight:700;line-height:1.2;
+  letter-spacing:.03em;margin:0 0 22px;
+}
+.kv{display:grid;grid-template-columns:48px minmax(0,1fr);gap:9px 10px;margin:0 0 30px;}
+.kv dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-soft);padding-top:3px;}
+.kv dd{margin:0;font-size:13px;line-height:1.6;}
+.slot{border-bottom:1px dashed rgba(22,33,29,.34);padding-bottom:1px;}
+
+.nav{list-style:none;margin:0 0 30px;padding:0;}
+.nav li{border-top:1px solid var(--rule);}
+.nav a{
+  display:grid;grid-template-columns:30px minmax(0,1fr);
+  align-items:baseline;gap:10px;
+  padding:12px 0 11px;text-decoration:none;
+  color:var(--ink-soft);
+  transition:color .2s ease;
+}
+.nav a .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;}
+.nav a .t{font-size:14.5px;}
+.nav a:hover{color:var(--ink);}
+.nav a[aria-current="true"]{color:var(--ink);}
+.nav a[aria-current="true"] .n{color:var(--pcb);font-weight:700;}
+.nav a[aria-current="true"] .t{font-weight:600;}
+
+.rail-foot{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-soft);line-height:1.9;}
+.rail-foot span{display:block;}
+
+/* ========== 内容区 ========== */
+.main{max-width:860px;padding-bottom:80px;}
+
+.sec{
+  padding:clamp(52px,9vh,104px) 0;
+  border-top:1px solid var(--rule);
+}
+.sec:first-child{border-top:none;padding-top:clamp(44px,7vh,78px);}
+
+.sec-eyebrow{
+  display:flex;align-items:center;gap:14px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--ink-soft);
+  margin-bottom:26px;
+}
+.sec-eyebrow .num{color:var(--pcb);font-weight:700;}
+.sec-eyebrow::after{content:'';flex:1 1 auto;height:1px;background:var(--rule);}
+
+h1.display{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(38px,5.4vw,68px);
+  line-height:1.16;letter-spacing:.02em;
+  margin:0 0 26px;
+}
+h2.sec-title{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(28px,3.4vw,44px);
+  line-height:1.32;letter-spacing:.02em;
+  margin:0 0 22px;
+}
+.lead{
+  font-size:16.5px;line-height:1.95;color:var(--ink);
+  max-width:34em;margin:0 0 34px;text-wrap:pretty;
+}
+.note{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;
+  color:var(--ink-soft);
+  border-left:2px solid var(--signal);
+  padding-left:11px;margin:0 0 40px;
+}
+h3.sub{
+  font-family:var(--serif);font-size:21px;font-weight:600;
+  letter-spacing:.03em;margin:52px 0 20px;
+  display:flex;align-items:center;gap:12px;
+}
+h3.sub::after{content:'';flex:1 1 auto;height:1px;background:var(--rule);}
+
+mark.hl{
+  background:linear-gradient(180deg,transparent 58%,rgba(221,228,166,.85) 58%);
+  color:inherit;padding:0 2px;
+}
+
+/* ========== 首屏 ========== */
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  gap:clamp(24px,4vw,58px);
+  align-items:end;
+}
+.hero-fig{margin:0;}
+.hero-fig img{
+  display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;
+  border:1px solid var(--rule);
+}
+.hero-fig figcaption,
+.wide-fig figcaption{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  color:var(--ink-soft);margin-top:10px;text-align:right;
+}
+
+.facts{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));
+  gap:0;border-top:1px solid var(--rule);margin:0;
+}
+.fact{padding:15px 18px 16px 0;border-bottom:1px solid var(--rule);}
+.fact dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--pcb);margin-bottom:4px;}
+.fact dd{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink);}
+
+/* ========== 技能 ========== */
+.skill{
+  display:grid;
+  grid-template-columns:minmax(0,186px) minmax(0,1fr) auto;
+  gap:8px 20px;align-items:baseline;
+  padding:17px 0;border-top:1px solid var(--rule);
+}
+.skill-name{font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:.02em;}
+.skill-detail{font-size:13.5px;line-height:1.7;color:var(--ink-soft);}
+.skill-level{justify-self:end;}
+.chip{
+  display:inline-block;padding:2px 8px 3px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  border:1px solid var(--rule);border-radius:2px;
+  color:var(--ink-soft);white-space:nowrap;
+}
+.chip.is-strong{color:var(--pcb);border-color:rgba(30,107,79,.45);}
+.chip.is-learning{color:var(--signal);border-color:rgba(193,102,42,.4);}
+
+.adv{list-style:none;margin:0;padding:0;display:grid;gap:0;}
+.adv li{padding:22px 0 24px;border-top:1px solid var(--rule);}
+.adv li:last-child{border-bottom:1px solid var(--rule);}
+.adv h4{
+  font-family:var(--serif);font-size:17.5px;font-weight:600;
+  margin:0 0 8px;display:flex;gap:11px;align-items:baseline;letter-spacing:.02em;
+}
+.adv h4::before{
+  content:'';flex:0 0 auto;width:5px;height:5px;background:var(--pcb);
+  transform:translateY(-2px);
+}
+.adv p{margin:0 0 0 16px;font-size:14px;line-height:1.9;color:var(--ink-soft);max-width:36em;text-wrap:pretty;}
+
+/* ========== 时间线 ========== */
+.timeline{list-style:none;margin:0;padding:0;}
+.tl{position:relative;padding:0 0 34px 27px;}
+.tl::before{content:'';position:absolute;left:0;top:5px;bottom:0;width:1px;background:var(--rule);}
+.tl:last-child::before{display:none;}
+.tl::after{content:'';position:absolute;left:-2.5px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--pcb);}
+.tl:last-child::after{background:var(--signal);}
+.tl-when{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--ink-soft);display:block;margin-bottom:3px;}
+.tl h4{font-family:var(--serif);font-size:16.5px;font-weight:600;margin:0 0 5px;letter-spacing:.02em;}
+.tl p{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink-soft);max-width:34em;text-wrap:pretty;}
+
+/* ========== 目标 ========== */
+.goal{
+  display:grid;grid-template-columns:auto minmax(0,1fr);
+  gap:16px;align-items:start;
+  padding:18px 0 19px;border-top:1px solid var(--rule);
+  cursor:pointer;min-height:44px;
+}
+.goal:last-child{border-bottom:1px solid var(--rule);}
+.goal input{position:absolute;opacity:0;width:1px;height:1px;}
+.goal-box{
+  width:19px;height:19px;margin-top:2px;border:1px solid rgba(22,33,29,.4);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .18s ease,border-color .18s ease;
+}
+.goal-box::after{
+  content:'';width:9px;height:5px;border-left:1.6px solid transparent;border-bottom:1.6px solid transparent;
+  transform:rotate(-45deg) translateY(-1px);
+  transition:border-color .18s ease;
+}
+.goal.is-done .goal-box{background:var(--pcb);border-color:var(--pcb);}
+.goal.is-done .goal-box::after{border-left-color:#fff;border-bottom-color:#fff;}
+.goal-title{display:block;font-size:15px;line-height:1.65;}
+.goal.is-done .goal-title{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(22,33,29,.28);color:var(--ink-soft);}
+.goal-meta{
+  display:block;margin-top:6px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-soft);line-height:2;
+}
+.goal-meta b{font-weight:500;color:var(--pcb);}
+
+.lessons{list-style:none;margin:0;padding:0;display:grid;gap:18px;}
+.lessons li{
+  font-size:14.5px;line-height:1.9;max-width:36em;text-wrap:pretty;
+  padding-left:18px;position:relative;
+}
+.lessons li::before{
+  content:'';position:absolute;left:0;top:.72em;width:6px;height:1px;background:var(--signal);
+}
+
+/* ========== 合影 ========== */
+.wide-fig{margin:0 0 44px;}
+.wide-fig img{
+  display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;
+  border:1px solid var(--rule);
+}
+
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:clamp(16px,2.6vw,28px);}
+.print{
+  margin:0;padding:9px 9px 15px;
+  background:var(--card);
+  border:1px solid var(--rule);
+  box-shadow:0 1px 0 rgba(22,33,29,.05);
+  transition:transform .28s ease,box-shadow .28s ease;
+}
+.print:nth-child(odd){transform:rotate(-.7deg);}
+.print:nth-child(even){transform:rotate(.6deg);}
+.print:hover{transform:rotate(0deg) translateY(-2px);box-shadow:0 6px 18px rgba(22,33,29,.09);}
+.print-img{
+  aspect-ratio:4/5;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(22,33,29,.035) 0 5px,transparent 5px 11px),
+    linear-gradient(158deg,#EDF0E8,#E0E5DB);
+  border:1px dashed rgba(22,33,29,.2);
+  color:var(--pcb);
+}
+.print-img svg{width:26px;height:26px;opacity:.65;}
+.print-empty{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--ink-soft);}
+.print-hint{font-size:11.5px;color:var(--ink-soft);opacity:.85;}
+.print-cap{display:grid;gap:5px;margin-top:13px;padding:0 3px;}
+.print-date{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--ink-soft);}
+.print-title{font-family:var(--serif);font-size:14.5px;font-weight:600;line-height:1.45;letter-spacing:.02em;}
+.print-line{font-size:12px;line-height:1.7;color:var(--ink-soft);text-wrap:pretty;}
+.print-with{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--pcb);margin-top:2px;}
+
+.invite{
+  margin:38px 0 0;padding:20px 0 0;
+  border-top:1px solid var(--rule);
+  font-family:var(--serif);font-size:17px;line-height:1.7;
+  letter-spacing:.02em;
+}
+
+/* ========== 页脚 ========== */
+.foot{
+  border-top:1px solid var(--rule);
+  padding:44px 0 30px;
+}
+.foot-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:16px 30px;margin:0 0 36px;
+}
+.foot-grid div{border-top:1px solid var(--rule);padding-top:12px;}
+.foot-grid dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--ink-soft);margin-bottom:4px;}
+.foot-grid dd{margin:0;font-size:13.5px;}
+.foot-grid dd a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(22,33,29,.28);word-break:break-all;}
+.foot-grid dd a:hover{border-bottom-color:var(--pcb);color:var(--pcb);}
+
+.howto{border-top:1px solid var(--rule);padding-top:14px;}
+.howto summary{
+  cursor:pointer;list-style:none;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--pcb);
+  padding:4px 0;display:flex;align-items:center;gap:8px;
+}
+.howto summary::-webkit-details-marker{display:none;}
+.howto summary::before{content:'+';font-size:14px;line-height:1;}
+.howto[open] summary::before{content:'-';}
+.howto ol{margin:16px 0 0;padding-left:1.2em;font-size:13.5px;line-height:2;color:var(--ink-soft);max-width:46em;}
+.howto code{font-family:var(--mono);font-size:12px;background:rgba(22,33,29,.06);padding:1px 4px;border-radius:2px;color:var(--ink);}
+
+.colophon{
+  margin:34px 0 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+  color:var(--ink-soft);line-height:2;
+}
+
+/* ========== 窄屏 ========== */
+@media (max-width:960px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;}
+  .rail{position:static;padding:36px 0 6px;}
+  .rail-title{font-size:26px;margin-bottom:16px;}
+  .kv{grid-template-columns:44px minmax(0,1fr);gap:7px 10px;margin-bottom:22px;}
+  .nav{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin-bottom:24px;}
+  .nav a{padding:10px 0 9px;}
+  .nav a .t{font-size:13.5px;}
+  .rail-foot{display:none;}
+  .spine{left:0;right:0;bottom:auto;width:auto;height:2px;}
+  .spine i{height:100%;width:100%;transform:scaleX(0);}
+  .pager{right:12px;bottom:12px;font-size:10px;padding:6px 9px 5px;}
+}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr);align-items:start;}
+  .hero-fig{order:2;}
+  h1.display{font-size:clamp(32px,8.4vw,46px);line-height:1.24;}
+  .sec-title{font-size:clamp(25px,6.2vw,32px);}
+  .skill{grid-template-columns:minmax(0,1fr) auto;}
+  .skill > :nth-child(1){grid-column:1;grid-row:1;}
+  .skill-level{grid-column:2;grid-row:1;}
+  .skill-detail{grid-column:1 / -1;grid-row:2;}
+  .wall{grid-template-columns:repeat(auto-fit,minmax(148px,1fr));}
+  .print:nth-child(odd),.print:nth-child(even){transform:none;}
+  .wide-fig img{aspect-ratio:16/10;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important;}
+}
+
+@media print{
+  .rail,.spine,.pager,.howto{display:none;}
+  .shell{display:block;padding:0;}
+  body{background:#fff;}
+  .sec{padding:26px 0;break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+
+<div class="spine" aria-hidden="true"><i id="spineFill"></i></div>
+<div class="pager" aria-hidden="true"><b id="pagerNum">01</b><i>/ 04</i></div>
+
+<div class="shell">
+
+  <!-- ===== 档案栏 ===== -->
+  <aside class="rail">
+    <div class="rail-eyebrow">Personal Dossier</div>
+    <div class="rail-title">个人档案</div>
+
+    <dl class="kv">
+      <dt>姓名</dt><dd>徐蕊</dd>
+      <dt>学校</dt><dd>武汉大学</dd>
+      <dt>专业</dt><dd>电气与自动化</dd>
+      <dt>年级</dt><dd>2025 级</dd>
+      <dt>建档</dt><dd>2026.12</dd>
+    </dl>
+
+    <nav aria-label="档案目录">
+      <ul class="nav">
+        <li><a href="#overview" aria-current="true"><span class="n">01</span><span class="t">概览</span></a></li>
+        <li><a href="#skills"><span class="n">02</span><span class="t">技能与优势</span></a></li>
+        <li><a href="#goals"><span class="n">03</span><span class="t">目标与复盘</span></a></li>
+        <li><a href="#friends"><span class="n">04</span><span class="t">同行的人</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="rail-foot">
+      <span>2160816709@qq.com</span>
+      <span>xeria2026.github.io</span>
+      <span>武汉 · 更新于 2026.12</span>
+    </div>
+  </aside>
+
+  <!-- ===== 主内容 ===== -->
+  <main class="main">
+
+    <!-- ----- 01 概览 ----- -->
+    <section class="sec" id="overview" data-num="01">
+      <div class="sec-eyebrow"><span class="num">01</span><span>概览</span></div>
+
+      <div class="hero">
+        <div>
+          <h1 class="display">做过的事，<br>值得被查得到。</h1>
+          <p class="lead">武汉大学电气与自动化学院 2025 级，GPA 3.87 / 4.0，正在找工业自动化方向的技术实习。这一页记三件事：我能做什么、我要往哪儿走、以及我和谁一起走过。</p>
+
+          <dl class="facts">
+            <div class="fact"><dt>在读</dt><dd>武汉大学 · 电气与自动化</dd></div>
+            <div class="fact"><dt>成绩</dt><dd>GPA 3.87 / 4.0</dd></div>
+            <div class="fact"><dt>在找</dt><dd>技术实习 · 工业自动化方向</dd></div>
+            <div class="fact"><dt>拿手</dt><dd>MATLAB、Python、C++</dd></div>
+          </dl>
+        </div>
+
+        <figure class="hero-fig">
+          <img src="https://aka.doubaocdn.com/s/lG4Egq8LYj" alt="工作台：示波器、面包板、方格稿纸与一杯茶" width="1600" height="1200">
+          <figcaption>WORKBENCH · 2026 冬</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ----- 02 技能与优势 ----- -->
+    <section class="sec" id="skills" data-num="02">
+      <div class="sec-eyebrow"><span class="num">02</span><span>技能与优势</span></div>
+      <h2 class="sec-title">我会的，<br>和我正在学的。</h2>
+      <p class="lead">只写能当场演示的部分。分数和工具都摆在下面，面试时可以随时往下追问。</p>
+
+      <div id="skillList"></div>
+
+      <h3 class="sub">三条核心优势</h3>
+      <ul class="adv">
+        <li>
+          <h4>专业基础是算过一遍的</h4>
+          <p>模电 3.7、工程制图 4.0、理论力学 4.0、高数 4.0、线代 4.0、数据结构 4.0 —— 这些分数背后是画过的图、算过的题、搭过的电路，不是背过的结论。</p>
+        </li>
+        <li>
+          <h4>当过队长，知道进度是怎么塌的</h4>
+          <p>2026 年数学建模竞赛我当队长，负责任务分工与进度协调，最后拿到湖北赛区二等奖。这个位置教我的不是多做一点，是让每个人那一块都动起来。</p>
+        </li>
+        <li>
+          <h4>带过人，也习惯被指出问题</h4>
+          <p>在深圳鼎校甄选做组长，一对一辅导新成员，一周能让人独立上手。轮到自己被挑毛病时，我改得比说得快。</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ----- 03 目标与复盘 ----- -->
+    <section class="sec" id="goals" data-num="03">
+      <div class="sec-eyebrow"><span class="num">03</span><span>目标与复盘</span></div>
+      <h2 class="sec-title">这两年，<br>我换过两次身份。</h2>
+      <p class="lead">先在工作里带人，再回到教室里当学生。下面是我记下来的账：走过的路、正在追的三件事，和从里面学到的几句实话。</p>
+      <p class="note">时间线来自简历；三条目标是替你起的草，按你自己的规划改</p>
+
+      <ol class="timeline" id="timeline"></ol>
+
+      <h3 class="sub">现在在追的三件事</h3>
+      <div id="goalList"></div>
+
+      <h3 class="sub">复盘：我学到的三句话</h3>
+      <ul class="lessons">
+        <li><mark class="hl">计划排太满，等于没计划。</mark>留三成空档，才装得下意外 —— 意外每周都会来。</li>
+        <li>队长不是干得最多的人，是让每个人那一块都动起来的人。</li>
+        <li>记录比记忆可靠。写下来的那次失败，第二次会绕开它。</li>
+      </ul>
+    </section>
+
+    <!-- ----- 04 同行的人 ----- -->
+    <section class="sec" id="friends" data-num="04">
+      <figure class="wide-fig">
+        <img src="https://aka.doubaocdn.com/s/mNABSLGyie" alt="夜晚空无一人的操场看台与远处的路灯" width="1920" height="1080" loading="lazy">
+        <figcaption>很多个晚上，都是从这里开始的</figcaption>
+      </figure>
+
+      <div class="sec-eyebrow"><span class="num">04</span><span>同行的人</span></div>
+      <h2 class="sec-title">这些不属于简历，<br>属于我。</h2>
+      <p class="lead">成绩是自己挣的，日子是和人一起过的。这一栏只是提醒我后半句。</p>
+      <p class="note">四个照片位是空的，放上你们自己的合影就好</p>
+
+      <div class="wall" id="photoWall"></div>
+
+      <p class="invite">如果你也在这几张照片里，欢迎来认领自己。</p>
+    </section>
+
+    <!-- ===== 页脚 ===== -->
+    <footer class="foot">
+      <dl class="foot-grid">
+        <div>
+          <dt>邮箱</dt>
+          <dd><a href="mailto:2160816709@qq.com">2160816709@qq.com</a></dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd>建好仓库后填这里</dd>
+        </div>
+        <div>
+          <dt>最近更新</dt>
+          <dd>2026.12</dd>
+        </div>
+      </dl>
+
+      <details class="howto">
+        <summary>这份档案怎么接着改</summary>
+        <ol>
+          <li>全站内容集中在页面底部 <code>&lt;script&gt;</code> 里那段 <code>DATA</code>：技能、时间线、目标、合影，改那里的字就行。</li>
+          <li>姓名、邮箱在档案栏和页脚各出现一次，搜 <code>徐蕊</code> 或 <code>2160816709</code> 就能定位。</li>
+          <li>两张氛围图是远程地址，换成自己的：图片放进仓库的 <code>img/</code> 目录，再把 <code>src</code> 改成 <code>./img/work.jpg</code>。</li>
+          <li>合影卡现在是空位。把 <code>.print-img</code> 里的 <code>svg</code> 和两个 <code>span</code> 删掉，换成 <code>&lt;img src="./img/friends-01.jpg" alt=""&gt;</code>。</li>
+          <li>配色只改文件开头的 <code>:root</code> 六个变量：<code>--paper</code>、<code>--ink</code>、<code>--pcb</code>、<code>--signal</code>、<code>--marker</code>。</li>
+          <li>不想公开的部分（目标、复盘、合影），直接删掉对应的 <code>&lt;section&gt;</code>，再从左边目录删掉那一条。</li>
+          <li>上传：GitHub 新建仓库 → 上传 <code>index.html</code> → Settings → Pages 选 main / root。</li>
+        </ol>
+      </details>
+
+      <p class="colophon">手写 HTML 与 CSS，没有框架；放在 GitHub Pages 上，成本是零。</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ==================================================================
+     DATA —— 全站内容都在这里，改这一段就够了
+     ================================================================== */
+  var DATA = {
+    skills: [
+      { name: 'MATLAB', detail: '数学建模竞赛的主力工具：建模、求解、结果可视化', level: '熟练', tone: 'strong' },
+      { name: 'Python', detail: '数据处理与脚本，配合 MATLAB 做结果校验和批量整理', level: '熟练', tone: 'strong' },
+      { name: 'C / C++', detail: '数据结构与程序设计 4.0/4.0，能独立写课程级程序', level: '掌握', tone: 'strong' },
+      { name: 'Linux', detail: '命令行操作与环境配置，竞赛期间用它跑模型、装依赖', level: '掌握', tone: '' },
+      { name: 'GitHub', detail: '开源代码检索与版本管理，会读别人的实现再改', level: '掌握', tone: '' },
+      { name: '模拟电子 · 工程制图', detail: '模电 3.7/4.0、工程制图 4.0/4.0，能读原理图、能画图', level: '在学', tone: 'learning' },
+      { name: 'Word / Excel / PPT', detail: '实验报告、数据表、汇报材料都是自己排的', level: '熟练', tone: 'strong' },
+      { name: '英语 CET-4 / CET-6 · 计算机二级', detail: '能读英文技术文档与开源项目说明', level: '已通过', tone: '' }
+    ],
+
+    timeline: [
+      { when: '2025.03 – 2025.09', title: '在深圳鼎校甄选做组长', text: '客户需求即时应答，还要带新成员：集体培训加一对一辅导。让人一周内独立上手，靠的是把流程拆到足够细。' },
+      { when: '2025.09', title: '进武汉大学电气与自动化学院', text: '把基础课一门门补到 4.0：高等数学、线性代数、工程制图、理论力学。' },
+      { when: '2026.07 – 2026.09', title: '数模竞赛，第一次当队长', text: '组织团队完成参赛课题，用 MATLAB 和 Linux 跑模型，靠 GitHub 找开源实现对照。最后拿到湖北赛区二等奖。' },
+      { when: '2026.12', title: '把这个站建起来', text: '把做过的事摊开，让它可以被核对。写的过程比做的时候更清楚自己会什么。' }
+    ],
+
+    goals: [
+      { title: '拿到工业自动化方向的技术实习（施耐德这类公司优先）', crit: '有书面 offer，入职后能独立上手真实项目', due: '2027.03' },
+      { title: '把 MATLAB 从「竞赛能用」推到「工程能用」', crit: '独立做完一条采样 → 滤波 → 显示的通路', due: '2027.06' },
+      { title: '每两周写一次复盘，写完就发出去', crit: '连续八次不断', due: '持续' }
+    ],
+
+    photos: [
+      { date: '＿＿.＿＿', title: '第一张合影', line: '写下来：什么时候、在哪、为什么拍', with: '和 ＿＿＿' },
+      { date: '＿＿.＿＿', title: '最狼狈的那次', line: '写下来：那天出了什么事，谁拉了你一把', with: '和 ＿＿＿' },
+      { date: '＿＿.＿＿', title: '最近一张', line: '写下来：当时说的那句话，越具体越好', with: '和 ＿＿＿' },
+      { date: '＿＿.＿＿', title: '还没拍的', line: '写下来：想和谁去哪儿做什么', with: '和 ＿＿＿' }
+    ]
+  };
+
+  /* ================= 技能 ================= */
+  var skillList = document.getElementById('skillList');
+  if (skillList) {
+    var skillHTML = '';
+    for (var i = 0; i < DATA.skills.length; i++) {
+      var s = DATA.skills[i];
+      var chipClass = 'chip';
+      if (s.tone === 'strong') chipClass += ' is-strong';
+      if (s.tone === 'learning') chipClass += ' is-learning';
+      skillHTML += '<div class="skill">'
+        + '<div class="skill-name">' + s.name + '</div>'
+        + '<div class="skill-detail">' + s.detail + '</div>'
+        + '<div class="skill-level"><span class="' + chipClass + '">' + s.level + '</span></div>'
+        + '</div>';
+    }
+    skillList.innerHTML = skillHTML;
+  }
+
+  /* ================= 时间线 ================= */
+  var timeline = document.getElementById('timeline');
+  if (timeline) {
+    var tlHTML = '';
+    for (var j = 0; j < DATA.timeline.length; j++) {
+      var t = DATA.timeline[j];
+      tlHTML += '<li class="tl">'
+        + '<span class="tl-when">' + t.when + '</span>'
+        + '<h4>' + t.title + '</h4>'
+        + '<p>' + t.text + '</p>'
+        + '</li>';
+    }
+    timeline.innerHTML = tlHTML;
+  }
+
+  /* ================= 目标（勾选状态存在本地） ================= */
+  var STORE_KEY = 'dossier-goals-v1';
+
+  function readStore() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+  function writeStore(obj) {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(obj));
+    } catch (e) {}
+  }
+
+  var goalList = document.getElementById('goalList');
+  if (goalList) {
+    var done = readStore();
+    var goalHTML = '';
+    for (var k = 0; k < DATA.goals.length; k++) {
+      var g = DATA.goals[k];
+      var isDone = done['g' + k] === true;
+      goalHTML += '<label class="goal' + (isDone ? ' is-done' : '') + '" data-key="g' + k + '">'
+        + '<input type="checkbox"' + (isDone ? ' checked' : '') + ' aria-label="标记完成：' + g.title + '">'
+        + '<span class="goal-box" aria-hidden="true"></span>'
+        + '<span class="goal-main">'
+        +   '<span class="goal-title">' + g.title + '</span>'
+        +   '<span class="goal-meta"><b>判断标准</b> ' + g.crit + '　·　<b>期限</b> ' + g.due + '</span>'
+        + '</span>'
+        + '</label>';
+    }
+    goalList.innerHTML = goalHTML;
+
+    goalList.addEventListener('change', function (e) {
+      var input = e.target;
+      if (!input || input.type !== 'checkbox') return;
+      var label = input.parentNode;
+      if (!label || !label.getAttribute) return;
+      var key = label.getAttribute('data-key');
+      if (!key) return;
+      label.classList.toggle('is-done', input.checked);
+      var store = readStore();
+      store[key] = input.checked;
+      writeStore(store);
+    });
+  }
+
+  /* ================= 合影 ================= */
+  var photoWall = document.getElementById('photoWall');
+  if (photoWall) {
+    var cameraSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      + '<rect x="3" y="7.5" width="18" height="12.5" rx="2"></rect>'
+      + '<circle cx="12" cy="13.8" r="3.4"></circle>'
+      + '<path d="M8 7.5l1.6-2.5h4.8L16 7.5"></path>'
+      + '</svg>';
+    var pHtml = '';
+    for (var m = 0; m < DATA.photos.length; m++) {
+      var p = DATA.photos[m];
+      var num = ('0' + (m + 1)).slice(-2);
+      pHtml += '<figure class="print">'
+        + '<div class="print-img">'
+        +   cameraSVG
+        +   '<span class="print-empty">PHOTO ' + num + '</span>'
+        +   '<span class="print-hint">待放你们的合影</span>'
+        + '</div>'
+        + '<figcaption class="print-cap">'
+        +   '<span class="print-date">' + p.date + '</span>'
+        +   '<span class="print-title">' + p.title + '</span>'
+        +   '<span class="print-line">' + p.line + '</span>'
+        +   '<span class="print-with">' + p.with + '</span>'
+        + '</figcaption>'
+        + '</figure>';
+    }
+    photoWall.innerHTML = pHtml;
+  }
+
+  /* ================= 装订脊：滚动进度 ================= */
+  var spineFill = document.getElementById('spineFill');
+  var isNarrow = window.innerWidth <= 960;
+  var ticking = false;
+
+  function paintProgress() {
+    var doc = document.documentElement;
+    var scrolled = window.pageYOffset || doc.scrollTop || 0;
+    var total = doc.scrollHeight - window.innerHeight;
+    var p = total > 0 ? scrolled / total : 0;
+    p = Math.max(0, Math.min(1, p));
+    if (spineFill) {
+      spineFill.style.transform = isNarrow ? 'scaleX(' + p + ')' : 'scaleY(' + p + ')';
+    }
+  }
+
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      paintProgress();
+      ticking = false;
+    });
+  }, { passive: true });
+
+  window.addEventListener('resize', function () {
+    isNarrow = window.innerWidth <= 960;
+    paintProgress();
+  });
+
+  paintProgress();
+
+  /* ================= 目录高亮 + 页码 ================= */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var pagerNum = document.getElementById('pagerNum');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.sec'));
+
+  if ('IntersectionObserver' in window && sections.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = entry.target.id;
+        for (var n = 0; n < navLinks.length; n++) {
+          if (navLinks[n].getAttribute('href') === '#' + id) {
+            navLinks[n].setAttribute('aria-current', 'true');
+          } else {
+            navLinks[n].removeAttribute('aria-current');
+          }
+        }
+        if (pagerNum) pagerNum.textContent = entry.target.getAttribute('data-num') || '01';
+      });
+    }, { rootMargin: '-42% 0px -42% 0px', threshold: 0 });
+
+    for (var q = 0; q < sections.length; q++) io.observe(sections[q]);
+  }
+
+  /* ================= 目录点击平滑滚动 ================= */
+  for (var r = 0; r < navLinks.length; r++) {
+    navLinks[r].addEventListener('click', function (e) {
+      var href = this.getAttribute('href') || '';
+      var target = document.getElementById(href.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var y = target.getBoundingClientRect().top + (window.pageYOffset || 0);
+      window.scrollTo({ top: Math.max(0, y - 8), behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+})();
+</script>
+</body>
+</html>
