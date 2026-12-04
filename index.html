@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>徐蕊 · 个人档案 | 技能 / 目标 / 同行的人</title>
+<title>Xeria 的 20 岁</title>
 <meta name="description" content="徐蕊的个人档案：武汉大学电气与自动化学院，GPA 3.87/4.0，正在找工业自动化方向的技术实习。">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -301,6 +301,64 @@ mark.hl{
 .print-line{font-size:12px;line-height:1.7;color:var(--ink-soft);text-wrap:pretty;}
 .print-with{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--pcb);margin-top:2px;}
 
+/* ========== 相遇（文字版人物索引） ========== */
+.meet{list-style:none;margin:24px 0 0;padding:0;}
+.meet li{
+  border-top:1px solid var(--rule);
+  padding:24px 0;
+  display:grid;grid-template-columns:112px minmax(0,1fr);
+  gap:clamp(14px,3vw,28px);
+}
+.meet li:first-child{border-top:none;padding-top:6px;}
+.meet-when{
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  color:var(--ink-soft);line-height:1.7;padding-top:4px;
+}
+.meet h4{
+  font-family:var(--serif);font-size:15.5px;font-weight:600;
+  letter-spacing:.02em;line-height:1.5;margin:0 0 9px;
+}
+.meet p{margin:0;font-size:13px;line-height:1.9;color:var(--ink);max-width:62ch;text-wrap:pretty;}
+.meet-gain{display:block;margin-top:11px;font-size:12.5px;line-height:1.7;color:var(--pcb);}
+.meet-gain::before{content:'→';font-family:var(--mono);color:var(--signal);margin-right:.5em;}
+.meet-empty{
+  display:block;padding:28px 24px;
+  border:1px dashed rgba(22,33,29,.22);
+  background:rgba(22,33,29,.012);
+}
+.meet-blank-label{
+  display:block;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.22em;color:var(--ink-soft);margin-bottom:12px;
+}
+.meet-empty p{margin:0;font-size:13px;line-height:1.9;color:var(--ink-soft);max-width:52ch;}
+@media (max-width:640px){
+  .meet li{grid-template-columns:1fr;gap:7px;}
+  .meet-when{padding-top:0;}
+}
+
+/* ========== 留言 ========== */
+.say{margin:26px 0 0;padding:26px 24px;border:1px solid var(--rule);background:rgba(22,33,29,.014);}
+.say-box{display:grid;gap:11px;justify-items:start;max-width:54ch;}
+.say-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:var(--ink-soft);}
+.say-hint{margin:0;font-size:13px;line-height:1.85;color:var(--ink-soft);}
+.say-btn{
+  display:inline-block;margin-top:2px;padding:12px 22px;
+  background:var(--pcb);color:var(--paper);border:1px solid var(--pcb);
+  font-size:13px;letter-spacing:.04em;text-decoration:none;
+  transition:filter .2s ease,transform .2s ease;
+}
+.say-btn:hover{filter:brightness(.9);transform:translateY(-1px);}
+.say-alt{font-family:var(--mono);font-size:10px;color:var(--ink-soft);}
+
+.quotes{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:16px;}
+.quotes li{padding:2px 0 2px 16px;border-left:2px solid var(--signal);}
+.quotes li p{margin:0;font-size:13.5px;line-height:1.9;color:var(--ink);text-wrap:pretty;}
+.quote-meta{display:block;margin-top:9px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink-soft);}
+.quotes li.quotes-empty{
+  border-left:2px dashed rgba(22,33,29,.22);
+  padding:16px 0 16px 16px;font-size:13px;color:var(--ink-soft);line-height:1.8;
+}
+
 .invite{
   margin:38px 0 0;padding:20px 0 0;
   border-top:1px solid var(--rule);
@@ -379,12 +437,96 @@ mark.hl{
   body{background:#fff;}
   .sec{padding:26px 0;break-inside:avoid;}
 }
+/* ========== 04 每日记录：一叠日程照片 ========== */
+.deck{position:relative;margin:46px 0 4px;max-width:560px;}
+.deck-cards{position:relative;width:calc(100% - 26px);height:600px;touch-action:manipulation;}
+.deck-cards:focus-visible{outline:2px solid var(--pcb);outline-offset:6px;}
+.card{
+  position:absolute;inset:0;overflow:hidden;
+  background:#fff;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  box-shadow:0 10px 26px -16px rgba(22,33,29,.55),0 1px 0 rgba(255,255,255,.8) inset;
+  cursor:pointer;
+  transition:transform .45s cubic-bezier(.2,.75,.2,1),opacity .35s ease;
+  will-change:transform;
+}
+.card-head{
+  display:flex;justify-content:flex-start;align-items:center;gap:12px;
+  padding:9px 13px;border-bottom:1px solid var(--rule);
+  font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.card-head b{color:var(--pcb);font-weight:500;letter-spacing:.16em;}
+.card-body{position:absolute;inset:34px 0 0 0;background:#fff;overflow:hidden;}
+.card-body img{display:block;width:100%;height:100%;object-fit:contain;}
+.card-empty{
+  position:absolute;inset:34px 0 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;padding:22px;text-align:center;background:var(--card);
+}
+.card-empty .ph{width:64px;height:1px;background:var(--rule);}
+.card-empty .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--signal);}
+.card-empty p{margin:0;max-width:26ch;font-size:13.5px;line-height:1.8;color:var(--ink-soft);}
+.deck-bar{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.12em;}
+.deck-tag{color:var(--signal);text-transform:uppercase;}
+.deck-when{color:var(--ink-soft);}
+.deck-count{margin-left:auto;color:var(--ink-soft);}
+.deck-next{
+  border:1px solid var(--rule);background:var(--card);color:var(--ink);
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  padding:8px 13px;border-radius:2px;cursor:pointer;
+  transition:border-color .2s,color .2s;
+}
+.deck-next:hover{border-color:var(--pcb);color:var(--pcb);}
+.deck-open{
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted var(--rule);
+  padding-bottom:2px;transition:color .2s,border-color .2s;
+}
+.deck-open:hover{color:var(--pcb);border-color:var(--pcb);}
+@media (max-width:560px){
+  .deck{margin-top:34px;max-width:none;}
+  .deck-cards{height:478px;}
+  .card-empty p{font-size:13px;max-width:22ch;}
+}
+/* ========== 05 一句话 ========== */
+.line-card{
+  position:relative;max-width:min(640px,100%);margin:44px 0 0;
+  padding:40px 36px 34px;
+  background:var(--card);
+  border:1px solid var(--rule);
+  box-shadow:0 12px 30px -22px rgba(22,33,29,.55);
+}
+.line-card::before{
+  content:'“';position:absolute;left:14px;top:-10px;
+  font-family:var(--serif);font-size:66px;line-height:1;color:var(--signal);opacity:.45;
+}
+.line-text{
+  margin:0;font-family:var(--serif);font-weight:600;
+  font-size:29px;line-height:1.75;letter-spacing:.01em;color:var(--ink);text-wrap:pretty;
+}
+.line-from{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;
+  margin:24px 0 0;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+}
+.line-from b{color:var(--pcb);font-weight:500;}
+.line-note{
+  margin:20px 0 0;padding-top:18px;border-top:1px solid var(--rule);
+  font-size:14px;line-height:1.95;color:var(--ink-soft);max-width:54ch;
+}
+@media (max-width:640px){
+  .line-card{margin-top:34px;padding:32px 22px 26px;}
+  .line-card::before{font-size:52px;left:8px;top:-6px;}
+  .line-text{font-size:21.5px;line-height:1.8;}
+  .line-note{font-size:13.5px;}
+}
 </style>
 </head>
 <body>
 
 <div class="spine" aria-hidden="true"><i id="spineFill"></i></div>
-<div class="pager" aria-hidden="true"><b id="pagerNum">01</b><i>/ 04</i></div>
+<div class="pager" aria-hidden="true"><b id="pagerNum">01</b><i>/ 06</i></div>
 
 <div class="shell">
 
@@ -406,7 +548,9 @@ mark.hl{
         <li><a href="#overview" aria-current="true"><span class="n">01</span><span class="t">概览</span></a></li>
         <li><a href="#skills"><span class="n">02</span><span class="t">技能与优势</span></a></li>
         <li><a href="#goals"><span class="n">03</span><span class="t">目标与复盘</span></a></li>
-        <li><a href="#friends"><span class="n">04</span><span class="t">同行的人</span></a></li>
+        <li><a href="#log"><span class="n">04</span><span class="t">每日记录</span></a></li>
+        <li><a href="#line"><span class="n">05</span><span class="t">一句话</span></a></li>
+        <li><a href="#say"><span class="n">06</span><span class="t">留言</span></a></li>
       </ul>
     </nav>
 
@@ -427,7 +571,7 @@ mark.hl{
       <div class="hero">
         <div>
           <h1 class="display">做过的事，<br>值得被查得到。</h1>
-          <p class="lead">武汉大学电气与自动化学院 2025 级，GPA 3.87 / 4.0，正在找工业自动化方向的技术实习。这一页记三件事：我能做什么、我要往哪儿走、以及我和谁一起走过。</p>
+          <p class="lead">武汉大学电气与自动化学院 2025 级，GPA 3.87 / 4.0，正在找工业自动化方向的技术实习。这一页记几件事：我能做什么、我要往哪儿走、每天怎么过，和一句我记了很久的话。</p>
 
           <dl class="facts">
             <div class="fact"><dt>在读</dt><dd>武汉大学 · 电气与自动化</dd></div>
@@ -460,7 +604,7 @@ mark.hl{
         </li>
         <li>
           <h4>当过队长，知道进度是怎么塌的</h4>
-          <p>2026 年数学建模竞赛我当队长，负责任务分工与进度协调，最后拿到湖北赛区二等奖。这个位置教我的不是多做一点，是让每个人那一块都动起来。</p>
+          <p>2026 年数学建模竞赛我当队长：选题、任务分工、进度统筹和最终成稿都由我推进完成，作品的主体部分是我自己写出来的，最后拿到湖北赛区二等奖。这个位置也逼我把一套自己的工具链先立起来 —— VS Code 写、GitHub 存、MATLAB 跑，数据从表里读进来，做最基础的分析和趋势预测。</p>
         </li>
         <li>
           <h4>带过人，也习惯被指出问题</h4>
@@ -473,7 +617,7 @@ mark.hl{
     <section class="sec" id="goals" data-num="03">
       <div class="sec-eyebrow"><span class="num">03</span><span>目标与复盘</span></div>
       <h2 class="sec-title">这两年，<br>我换过两次身份。</h2>
-      <p class="lead">先在工作里带人，再回到教室里当学生。下面是我记下来的账：走过的路、正在追的三件事，和从里面学到的几句实话。</p>
+      <p class="lead">两年里换过两次身份，都是学院给的：先资源与环境科学，再电气与自动化。中间那半年在深圳做兼职，也在带人。</p>
       <p class="note">时间线来自简历；三条目标是替你起的草，按你自己的规划改</p>
 
       <ol class="timeline" id="timeline"></ol>
@@ -484,26 +628,64 @@ mark.hl{
       <h3 class="sub">复盘：我学到的三句话</h3>
       <ul class="lessons">
         <li><mark class="hl">计划排太满，等于没计划。</mark>留三成空档，才装得下意外 —— 意外每周都会来。</li>
-        <li>队长不是干得最多的人，是让每个人那一块都动起来的人。</li>
+        <li>统筹不是把活分出去就完事，最后交出去的那一份，得自己从头到尾都清楚。</li>
         <li>记录比记忆可靠。写下来的那次失败，第二次会绕开它。</li>
       </ul>
     </section>
 
-    <!-- ----- 04 同行的人 ----- -->
-    <section class="sec" id="friends" data-num="04">
+    <!-- ----- 04 每日记录 ----- -->
+    <section class="sec" id="log" data-num="04">
+      <div class="sec-eyebrow"><span class="num">04</span><span>每日记录</span></div>
+      <h2 class="sec-title">每天做了多少，<br>格子里看得见。</h2>
+      <p class="lead">周表一周排一次，月历一个月排一次。做完一件事就在那一格打勾 —— 排的时候认真，勾的时候才踏实。下面是拍下来的原件：月历压在最底下，最近的一周在最上面。</p>
+
+      <div class="deck">
+        <div class="deck-cards" id="deckCards" role="button" tabindex="0" aria-label="点一下，翻到下一张日程表"></div>
+        <div class="deck-bar">
+          <span class="deck-tag" id="deckTag">周表</span>
+          <span class="deck-when" id="deckWhen">2026.12</span>
+          <span class="deck-count" id="deckCount">1 / 7</span>
+          <a class="deck-open" id="deckOpen" href="#" target="_blank" rel="noopener">放大看</a>
+          <button class="deck-next" id="deckNext" type="button">下一张</button>
+        </div>
+      </div>
+
+      <p class="note">点这一叠，或者按「下一张」，顺序轮着来。照片里只放我自己的排课和任务。</p>
+    </section>
+
+    <!-- ----- 05 一句话 ----- -->
+    <section class="sec" id="line" data-num="05">
       <figure class="wide-fig">
-        <img src="https://aka.doubaocdn.com/s/mNABSLGyie" alt="夜晚空无一人的操场看台与远处的路灯" width="1920" height="1080" loading="lazy">
+        <img src="./img/night-field.jpg" alt="雾里的操场，路灯把雾照成一片白" width="1800" height="1350" loading="lazy">
         <figcaption>很多个晚上，都是从这里开始的</figcaption>
       </figure>
 
-      <div class="sec-eyebrow"><span class="num">04</span><span>同行的人</span></div>
-      <h2 class="sec-title">这些不属于简历，<br>属于我。</h2>
-      <p class="lead">成绩是自己挣的，日子是和人一起过的。这一栏只是提醒我后半句。</p>
-      <p class="note">四个照片位是空的，放上你们自己的合影就好</p>
+      <div class="sec-eyebrow"><span class="num">05</span><span>一句话</span></div>
+      <h2 class="sec-title">有句话，<br>我记了很久。</h2>
+      <p class="lead">说的时候大概没人当真，包括我自己。后来它一次次派上用场，所以单独留了一栏给它。</p>
 
-      <div class="wall" id="photoWall"></div>
+      <div id="lineBox"></div>
 
-      <p class="invite">如果你也在这几张照片里，欢迎来认领自己。</p>
+      <p class="note">这一栏只有一句话。哪来的、为什么记着，都写在下面。</p>
+    </section>
+
+    <!-- ----- 06 留言 ----- -->
+    <section class="sec" id="say" data-num="06">
+      <div class="sec-eyebrow"><span class="num">06</span><span>留言</span></div>
+      <h2 class="sec-title">留一句话，<br>我贴在这儿。</h2>
+      <p class="lead">这一栏没有评论框。你写给我，我看过，挑几条贴上来 —— 所以出现在这里的，只会是我愿意放在自己页面上的一句话。</p>
+
+      <div class="say">
+        <div class="say-box">
+          <span class="say-label">SAY SOMETHING</span>
+          <p class="say-hint">不用注册，不用登录。写完点按钮发出去就行，我当天能看到。</p>
+          <a class="say-btn" id="sayBtn" href="mailto:2160816709@qq.com">给我留句话</a>
+          <span class="say-alt" id="sayAlt">或者直接发邮件：2160816709@qq.com</span>
+        </div>
+      </div>
+
+      <ul class="quotes" id="quoteList"></ul>
+      <p class="note">贴在这里的话由我自己挑，联系方式和隐私我会先去掉再放上来。</p>
     </section>
 
     <!-- ===== 页脚 ===== -->
@@ -515,7 +697,7 @@ mark.hl{
         </div>
         <div>
           <dt>GitHub</dt>
-          <dd>建好仓库后填这里</dd>
+          <dd><a href="https://github.com/xeria2026">github.com/xeria2026</a></dd>
         </div>
         <div>
           <dt>最近更新</dt>
@@ -526,12 +708,14 @@ mark.hl{
       <details class="howto">
         <summary>这份档案怎么接着改</summary>
         <ol>
-          <li>全站内容集中在页面底部 <code>&lt;script&gt;</code> 里那段 <code>DATA</code>：技能、时间线、目标、合影，改那里的字就行。</li>
+          <li>全站内容集中在页面底部 <code>&lt;script&gt;</code> 里那段 <code>DATA</code>：技能、时间线、目标、相遇，改那里的字就行。</li>
           <li>姓名、邮箱在档案栏和页脚各出现一次，搜 <code>徐蕊</code> 或 <code>2160816709</code> 就能定位。</li>
           <li>两张氛围图是远程地址，换成自己的：图片放进仓库的 <code>img/</code> 目录，再把 <code>src</code> 改成 <code>./img/work.jpg</code>。</li>
-          <li>合影卡现在是空位。把 <code>.print-img</code> 里的 <code>svg</code> 和两个 <code>span</code> 删掉，换成 <code>&lt;img src="./img/friends-01.jpg" alt=""&gt;</code>。</li>
+          <li>04 节的日程照片在 <code>DATA.logs</code> 里，一条一张：<code>kind</code>（周表 / 月表）、<code>when</code>、<code>src</code>。照片放进 <code>img/</code>，<code>src</code> 写 <code>./img/xxx.jpg</code>；空着就显示待贴的框。</li>
+          <li>05 节只有一句话，在 <code>DATA.line</code> 里：<code>text</code>（原话）、<code>from</code>（谁说的）、<code>since</code>（记了多久）、<code>note</code>（为什么记着）。</li>
+          <li>06 节的留言：<code>DATA.contact.sayLink</code> 填上表单链接就换了入口（空着走邮件）；<code>DATA.quotes</code> 里加一条，页面上就多一句。</li>
           <li>配色只改文件开头的 <code>:root</code> 六个变量：<code>--paper</code>、<code>--ink</code>、<code>--pcb</code>、<code>--signal</code>、<code>--marker</code>。</li>
-          <li>不想公开的部分（目标、复盘、合影），直接删掉对应的 <code>&lt;section&gt;</code>，再从左边目录删掉那一条。</li>
+          <li>不想公开的部分（目标、复盘、相遇），直接删掉对应的 <code>&lt;section&gt;</code>，再从左边目录删掉那一条。</li>
           <li>上传：GitHub 新建仓库 → 上传 <code>index.html</code> → Settings → Pages 选 main / root。</li>
         </ol>
       </details>
@@ -555,16 +739,18 @@ mark.hl{
       { name: 'Python', detail: '数据处理与脚本，配合 MATLAB 做结果校验和批量整理', level: '熟练', tone: 'strong' },
       { name: 'C / C++', detail: '数据结构与程序设计 4.0/4.0，能独立写课程级程序', level: '掌握', tone: 'strong' },
       { name: 'Linux', detail: '命令行操作与环境配置，竞赛期间用它跑模型、装依赖', level: '掌握', tone: '' },
-      { name: 'GitHub', detail: '开源代码检索与版本管理，会读别人的实现再改', level: '掌握', tone: '' },
+      { name: 'GitHub · VS Code', detail: '开源代码检索与版本管理；在 VS Code 里读别人的实现、改、提交，工作台自己搭', level: '掌握', tone: '' },
+      { name: '数据分析 · 预测（基础）', detail: '数模里练出来的：清洗数据、拟合趋势、把预测结果讲清楚，不靠玄学', level: '基础', tone: 'learning' },
       { name: '模拟电子 · 工程制图', detail: '模电 3.7/4.0、工程制图 4.0/4.0，能读原理图、能画图', level: '在学', tone: 'learning' },
       { name: 'Word / Excel / PPT', detail: '实验报告、数据表、汇报材料都是自己排的', level: '熟练', tone: 'strong' },
       { name: '英语 CET-4 / CET-6 · 计算机二级', detail: '能读英文技术文档与开源项目说明', level: '已通过', tone: '' }
     ],
 
     timeline: [
-      { when: '2025.03 – 2025.09', title: '在深圳鼎校甄选做组长', text: '客户需求即时应答，还要带新成员：集体培训加一对一辅导。让人一周内独立上手，靠的是把流程拆到足够细。' },
-      { when: '2025.09', title: '进武汉大学电气与自动化学院', text: '把基础课一门门补到 4.0：高等数学、线性代数、工程制图、理论力学。' },
-      { when: '2026.07 – 2026.09', title: '数模竞赛，第一次当队长', text: '组织团队完成参赛课题，用 MATLAB 和 Linux 跑模型，靠 GitHub 找开源实现对照。最后拿到湖北赛区二等奖。' },
+      { when: '2024.09 – 2025.03', title: '武汉大学 · 资源与环境科学学院', text: '入学的第一个学院。在这里读了半年，也是在这里决定换一条路 —— 往电气与自动化那边去。' },
+      { when: '2025.03 – 2025.09', title: '深圳鼎校甄选，组长（兼职）', text: '客户需求即时应答，还要带新成员：集体培训加一对一辅导，让人一周内独立上手。' },
+      { when: '2025.09', title: '转进电气与自动化学院', text: '从资源与环境科学学院转过来，把基础课一门门补到 4.0：高等数学、线性代数、工程制图、理论力学。' },
+      { when: '2026.07 – 2026.09', title: '数模竞赛，第一次当队长', text: '统筹选题、任务分工与进度，建模和最终成稿由我自己完成：用 MATLAB 和 Linux 跑模型，靠 GitHub 找开源实现对照。最后拿到湖北赛区二等奖。' },
       { when: '2026.12', title: '把这个站建起来', text: '把做过的事摊开，让它可以被核对。写的过程比做的时候更清楚自己会什么。' }
     ],
 
@@ -574,12 +760,37 @@ mark.hl{
       { title: '每两周写一次复盘，写完就发出去', crit: '连续八次不断', due: '持续' }
     ],
 
-    photos: [
-      { date: '＿＿.＿＿', title: '第一张合影', line: '写下来：什么时候、在哪、为什么拍', with: '和 ＿＿＿' },
-      { date: '＿＿.＿＿', title: '最狼狈的那次', line: '写下来：那天出了什么事，谁拉了你一把', with: '和 ＿＿＿' },
-      { date: '＿＿.＿＿', title: '最近一张', line: '写下来：当时说的那句话，越具体越好', with: '和 ＿＿＿' },
-      { date: '＿＿.＿＿', title: '还没拍的', line: '写下来：想和谁去哪儿做什么', with: '和 ＿＿＿' }
-    ]
+    /* 每日记录：月历在最上面，周表按时间从近到远往下排。点一下翻下一张。
+       换图：把照片放进仓库 img/ 目录，src 写 './img/xxx.jpg'。 */
+    logs: [
+      { kind: '月历', when: '2026.11 · 整月', src: './img/month-2026-11.jpg' },
+      { kind: '周表', when: '2026.11.23 – 11.29', src: './img/week-20261123.jpg' },
+      { kind: '周表', when: '2026.11.16 – 11.22', src: './img/week-20261116.jpg' },
+      { kind: '周表', when: '2026.11.09 – 11.15', src: './img/week-20261109.jpg' },
+      { kind: '周表', when: '2026.11.02 – 11.08', src: './img/week-20261102.jpg' },
+      { kind: '周表', when: '2026.10.26 – 11.01', src: './img/week-20261026.jpg' },
+      { kind: '周表', when: '2026.10.19 – 10.25', src: './img/week-20261019.jpg' }
+    ],
+
+    /* 05 节只有一句：记了很久的那句话。text 空着就显示"待写"的框。
+       from 写谁说的、或哪儿读到的；since 写记了多久；note 写为什么一直记着。 */
+    line: {
+      text: '',
+      from: '',
+      since: '',
+      note: ''
+    },
+
+    /* 留言入口。想换成问卷星 / 腾讯文档 / 飞书表单，把下面 sayLink 填成那个链接就行，
+       空着则默认用邮件。 */
+    contact: {
+      email: '2160816709@qq.com',
+      sayLink: ''
+    },
+
+    /* 贴到页面上的留言。你挑中的，照这个格式加一条：
+       { who: '署名', when: '2026.12', text: '他/她写的那句话' } */
+    quotes: []
   };
 
   /* ================= 技能 ================= */
@@ -664,33 +875,113 @@ mark.hl{
     });
   }
 
-  /* ================= 合影 ================= */
-  var photoWall = document.getElementById('photoWall');
-  if (photoWall) {
-    var cameraSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-      + '<rect x="3" y="7.5" width="18" height="12.5" rx="2"></rect>'
-      + '<circle cx="12" cy="13.8" r="3.4"></circle>'
-      + '<path d="M8 7.5l1.6-2.5h4.8L16 7.5"></path>'
-      + '</svg>';
-    var pHtml = '';
-    for (var m = 0; m < DATA.photos.length; m++) {
-      var p = DATA.photos[m];
-      var num = ('0' + (m + 1)).slice(-2);
-      pHtml += '<figure class="print">'
-        + '<div class="print-img">'
-        +   cameraSVG
-        +   '<span class="print-empty">PHOTO ' + num + '</span>'
-        +   '<span class="print-hint">待放你们的合影</span>'
-        + '</div>'
-        + '<figcaption class="print-cap">'
-        +   '<span class="print-date">' + p.date + '</span>'
-        +   '<span class="print-title">' + p.title + '</span>'
-        +   '<span class="print-line">' + p.line + '</span>'
-        +   '<span class="print-with">' + p.with + '</span>'
-        + '</figcaption>'
-        + '</figure>';
+  /* ================= 一句话 ================= */
+  var lineBox = document.getElementById('lineBox');
+  if (lineBox) {
+    var q = DATA.line || {};
+    if (!q.text) {
+      lineBox.innerHTML = '<div class="meet-empty">'
+        + '<span class="meet-blank-label">UNWRITTEN · 待写</span>'
+        + '<p>这一句还空着。不是没得选，是得挑那句真的还在用的 —— 想好了就写上来。</p>'
+        + '</div>';
+    } else {
+      var meta = '';
+      if (q.from) meta += '<b>' + q.from + '</b>';
+      if (q.since) meta += '<span>' + q.since + '</span>';
+      lineBox.innerHTML = '<div class="line-card">'
+        + '<p class="line-text">' + q.text + '</p>'
+        + (meta ? '<p class="line-from">' + meta + '</p>' : '')
+        + (q.note ? '<p class="line-note">' + q.note + '</p>' : '')
+        + '</div>';
     }
-    photoWall.innerHTML = pHtml;
+  }
+
+  /* ================= 每日记录：一叠可以翻的日程照片 ================= */
+  var deckCards = document.getElementById('deckCards');
+  if (deckCards && DATA.logs && DATA.logs.length) {
+    var deckTag = document.getElementById('deckTag');
+    var deckWhen = document.getElementById('deckWhen');
+    var deckCount = document.getElementById('deckCount');
+    var deckNext = document.getElementById('deckNext');
+    var deckOpen = document.getElementById('deckOpen');
+    var logsArr = DATA.logs;
+    var frontIdx = 0;
+    var cardEls = [];
+
+    for (var L = 0; L < logsArr.length; L++) {
+      var lg = logsArr[L];
+      var el = document.createElement('div');
+      el.className = 'card';
+      var body = lg.src
+        ? '<div class="card-body"><img src="' + lg.src + '" alt="' + lg.kind + '：' + lg.when + '" loading="lazy"></div>'
+        : '<div class="card-empty"><span class="lbl">待贴 · EMPTY</span><span class="ph"></span><p>' + (lg.note || '照片还没贴') + '</p></div>';
+      el.innerHTML = '<div class="card-head"><b>' + lg.kind + '</b><span>' + lg.when + '</span></div>' + body;
+      deckCards.appendChild(el);
+      cardEls.push(el);
+    }
+
+    var paintDeck = function () {
+      for (var i = 0; i < cardEls.length; i++) {
+        var d = (i - frontIdx + cardEls.length) % cardEls.length;
+        cardEls[i].style.zIndex = String(cardEls.length - d);
+        cardEls[i].style.transform = d === 0
+          ? 'translate(0,0) rotate(0deg)'
+          : 'translate(' + (d * 8) + 'px,' + (d * 8) + 'px) rotate(' + (d % 2 ? 1.8 : -1.4) + 'deg)';
+        cardEls[i].style.opacity = d > 2 ? '0' : '1';
+        cardEls[i].setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+      }
+      var f = logsArr[frontIdx];
+      if (deckTag) deckTag.textContent = f.kind;
+      if (deckWhen) deckWhen.textContent = f.when;
+      if (deckCount) deckCount.textContent = (frontIdx + 1) + ' / ' + logsArr.length;
+      if (deckOpen) deckOpen.href = f.src || '#';
+    };
+
+    var nextCard = function () {
+      frontIdx = (frontIdx + 1) % logsArr.length;
+      paintDeck();
+    };
+
+    deckCards.addEventListener('click', nextCard);
+    deckCards.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
+        ev.preventDefault();
+        nextCard();
+      }
+    });
+    if (deckNext) deckNext.addEventListener('click', nextCard);
+    paintDeck();
+  }
+
+  /* ================= 留言 ================= */
+  var sayBtn = document.getElementById('sayBtn');
+  var sayAlt = document.getElementById('sayAlt');
+  if (sayBtn && DATA.contact) {
+    if (DATA.contact.sayLink) {
+      sayBtn.href = DATA.contact.sayLink;
+      sayBtn.textContent = '去留言';
+    } else if (DATA.contact.email) {
+      sayBtn.href = 'mailto:' + DATA.contact.email + '?subject=' + encodeURIComponent('给徐蕊留句话');
+    }
+    if (sayAlt && DATA.contact.email) {
+      sayAlt.textContent = '或者直接发邮件：' + DATA.contact.email;
+    }
+  }
+
+  var quoteList = document.getElementById('quoteList');
+  if (quoteList) {
+    var qHtml = '';
+    if (!DATA.quotes.length) {
+      qHtml = '<li class="quotes-empty">还没有人留过话。你可以是第一个。</li>';
+    }
+    for (var n = 0; n < DATA.quotes.length; n++) {
+      var qt = DATA.quotes[n];
+      qHtml += '<li>'
+        + '<p>' + qt.text + '</p>'
+        + '<span class="quote-meta">' + (qt.who || '匿名') + (qt.when ? ' · ' + qt.when : '') + '</span>'
+        + '</li>';
+    }
+    quoteList.innerHTML = qHtml;
   }
 
   /* ================= 装订脊：滚动进度 ================= */
