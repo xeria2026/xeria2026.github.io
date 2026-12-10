@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Xeria 的 20 岁</title>
-<meta name="description" content="徐蕊的个人档案：武汉大学电气与自动化学院，GPA 3.87/4.0，正在找工业自动化方向的技术实习。">
+<meta name="description" content="徐蕊的成长记录：武汉大学电气与自动化学院，把每天的日程、学会的技能、开心的时刻都攒在这里。">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
@@ -437,6 +437,15 @@ mark.hl{
   body{background:#fff;}
   .sec{padding:26px 0;break-inside:avoid;}
 }
+/* ========== 成长档案：纯文字封面 / 自信 / 开心 ========== */
+.hero--text{grid-template-columns:minmax(0,1fr);}
+code{font-family:var(--mono);font-size:.92em;background:rgba(22,33,29,.06);padding:1px 5px;border-radius:2px;}
+.print-img img,.print-img video{width:100%;height:100%;object-fit:cover;display:block;}
+.print-img video{background:#111;}
+.happy-hint{margin:24px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--ink-soft);border-left:2px solid var(--pcb);padding-left:11px;line-height:1.9;}
+.print.is-empty{max-width:440px;}
+.print.is-empty .print-img{aspect-ratio:16/8;}
+
 /* ========== 04 每日记录：一叠日程照片 ========== */
 .deck{position:relative;margin:46px 0 4px;max-width:560px;}
 .deck-cards{position:relative;width:calc(100% - 26px);height:600px;touch-action:manipulation;}
@@ -526,14 +535,14 @@ mark.hl{
 <body>
 
 <div class="spine" aria-hidden="true"><i id="spineFill"></i></div>
-<div class="pager" aria-hidden="true"><b id="pagerNum">01</b><i>/ 06</i></div>
+<div class="pager" aria-hidden="true"><b id="pagerNum">00</b><i>/ 06</i></div>
 
 <div class="shell">
 
   <!-- ===== 档案栏 ===== -->
   <aside class="rail">
     <div class="rail-eyebrow">Personal Dossier</div>
-    <div class="rail-title">个人档案</div>
+    <div class="rail-title">成长档案</div>
 
     <dl class="kv">
       <dt>姓名</dt><dd>徐蕊</dd>
@@ -545,10 +554,11 @@ mark.hl{
 
     <nav aria-label="档案目录">
       <ul class="nav">
-        <li><a href="#overview" aria-current="true"><span class="n">01</span><span class="t">概览</span></a></li>
-        <li><a href="#skills"><span class="n">02</span><span class="t">技能与优势</span></a></li>
-        <li><a href="#goals"><span class="n">03</span><span class="t">目标与复盘</span></a></li>
-        <li><a href="#log"><span class="n">04</span><span class="t">每日记录</span></a></li>
+        <li><a href="#overview" aria-current="true"><span class="n">00</span><span class="t">概览</span></a></li>
+        <li><a href="#log"><span class="n">01</span><span class="t">每日记录</span></a></li>
+        <li><a href="#confidence"><span class="n">02</span><span class="t">自信</span></a></li>
+        <li><a href="#happy"><span class="n">03</span><span class="t">开心</span></a></li>
+        <li><a href="#goals"><span class="n">04</span><span class="t">目标与复盘</span></a></li>
         <li><a href="#line"><span class="n">05</span><span class="t">一句话</span></a></li>
         <li><a href="#say"><span class="n">06</span><span class="t">留言</span></a></li>
       </ul>
@@ -564,39 +574,58 @@ mark.hl{
   <!-- ===== 主内容 ===== -->
   <main class="main">
 
-    <!-- ----- 01 概览 ----- -->
-    <section class="sec" id="overview" data-num="01">
-      <div class="sec-eyebrow"><span class="num">01</span><span>概览</span></div>
+    <!-- ----- 00 概览（封面） ----- -->
+    <section class="sec" id="overview" data-num="00">
+      <div class="sec-eyebrow"><span class="num">00</span><span>概览</span></div>
 
-      <div class="hero">
+      <div class="hero hero--text">
         <div>
-          <h1 class="display">做过的事，<br>值得被查得到。</h1>
-          <p class="lead">武汉大学电气与自动化学院 2025 级，GPA 3.87 / 4.0，正在找工业自动化方向的技术实习。这一页记几件事：我能做什么、我要往哪儿走、每天怎么过，和一句我记了很久的话。</p>
+          <h1 class="display">把每天的痕迹，<br>攒成能回看的地方。</h1>
+          <p class="lead">武汉大学电气与自动化学院 2025 级，GPA 3.87 / 4.0。这个站不投简历，只记录：每天怎么过、学会了什么、哪些时刻值得开心。</p>
 
           <dl class="facts">
             <div class="fact"><dt>在读</dt><dd>武汉大学 · 电气与自动化</dd></div>
             <div class="fact"><dt>成绩</dt><dd>GPA 3.87 / 4.0</dd></div>
-            <div class="fact"><dt>在找</dt><dd>技术实习 · 工业自动化方向</dd></div>
+            <div class="fact"><dt>在记</dt><dd>日程 · 复盘 · 小成就</dd></div>
             <div class="fact"><dt>拿手</dt><dd>MATLAB、Python、C++</dd></div>
           </dl>
         </div>
-
-        <figure class="hero-fig">
-          <img src="https://aka.doubaocdn.com/s/lG4Egq8LYj" alt="工作台：示波器、面包板、方格稿纸与一杯茶" width="1600" height="1200">
-          <figcaption>WORKBENCH · 2026 冬</figcaption>
-        </figure>
       </div>
     </section>
 
-    <!-- ----- 02 技能与优势 ----- -->
-    <section class="sec" id="skills" data-num="02">
-      <div class="sec-eyebrow"><span class="num">02</span><span>技能与优势</span></div>
-      <h2 class="sec-title">我会的，<br>和我正在学的。</h2>
-      <p class="lead">只写能当场演示的部分。分数和工具都摆在下面，面试时可以随时往下追问。</p>
+    <!-- ----- 01 每日记录 ----- -->
+    <section class="sec" id="log" data-num="01">
+      <div class="sec-eyebrow"><span class="num">01</span><span>每日记录</span></div>
+      <h2 class="sec-title">每天做了多少，<br>格子里看得见。</h2>
+      <p class="lead">周表一周排一次，月历一个月排一次。做完一件事就在那一格打勾 —— 排的时候认真，勾的时候才踏实。下面是拍下来的原件：月历压在最底下，最近的一周在最上面。</p>
 
+      <div class="deck">
+        <div class="deck-cards" id="deckCards" role="button" tabindex="0" aria-label="点一下，翻到下一张日程表"></div>
+        <div class="deck-bar">
+          <span class="deck-tag" id="deckTag">周表</span>
+          <span class="deck-when" id="deckWhen">2026.12</span>
+          <span class="deck-count" id="deckCount">1 / 8</span>
+          <a class="deck-open" id="deckOpen" href="#" target="_blank" rel="noopener">放大看</a>
+          <button class="deck-next" id="deckNext" type="button">下一张</button>
+        </div>
+      </div>
+
+      <p class="note">点这一叠，或者按「下一张」，顺序轮着来。照片里只放我自己的排课和任务。</p>
+    </section>
+
+    <!-- ----- 02 自信 ----- -->
+    <section class="sec" id="confidence" data-num="02">
+      <div class="sec-eyebrow"><span class="num">02</span><span>自信</span></div>
+      <h2 class="sec-title">这些，<br>是我攒下的底气。</h2>
+      <p class="lead">证书、学会的技能、做成过的事，都收在这里。不是为了证明给谁看 —— 是情绪低落的时候翻一翻，就知道自己已经走了多远。</p>
+
+      <h3 class="sub">证书与荣誉</h3>
+      <div id="certList"></div>
+
+      <h3 class="sub">已经会的技能</h3>
       <div id="skillList"></div>
 
-      <h3 class="sub">三条核心优势</h3>
+      <h3 class="sub">做成过的事</h3>
       <ul class="adv">
         <li>
           <h4>专业基础是算过一遍的</h4>
@@ -611,14 +640,27 @@ mark.hl{
           <p>在深圳鼎校甄选做组长，一对一辅导新成员，一周能让人独立上手。轮到自己被挑毛病时，我改得比说得快。</p>
         </li>
       </ul>
+
+      <p class="note">证书照片、技能截图、经历证明都放进仓库的 <code>confidence/</code> 文件夹；证书文字登记在页面底部 DATA.certs 里。</p>
     </section>
 
-    <!-- ----- 03 目标与复盘 ----- -->
-    <section class="sec" id="goals" data-num="03">
-      <div class="sec-eyebrow"><span class="num">03</span><span>目标与复盘</span></div>
+    <!-- ----- 03 开心 ----- -->
+    <section class="sec" id="happy" data-num="03">
+      <div class="sec-eyebrow"><span class="num">03</span><span>开心</span></div>
+      <h2 class="sec-title">情绪低的时候，<br>来这里充电。</h2>
+      <p class="lead">参加过的活动、好玩的照片、想反复看的视频，都收在这儿。哪天状态不好，就翻一翻 —— 这些是我真的开心过的证据。</p>
+
+      <div class="wall" id="happyWall"></div>
+
+      <p class="happy-hint">照片和视频放进仓库的 <code>happy/</code> 文件夹，再在页面底部 DATA.happy 里加一条：type（photo / video）、title、when、src。视频别太大，手机上才打得开。</p>
+    </section>
+
+    <!-- ----- 04 目标与复盘 ----- -->
+    <section class="sec" id="goals" data-num="04">
+      <div class="sec-eyebrow"><span class="num">04</span><span>目标与复盘</span></div>
       <h2 class="sec-title">这两年，<br>我换过两次身份。</h2>
       <p class="lead">两年里换过两次身份，都是学院给的：先资源与环境科学，再电气与自动化。中间那半年在深圳做兼职，也在带人。</p>
-      <p class="note">时间线来自简历；三条目标是替你起的草，按你自己的规划改</p>
+      <p class="note">时间线按我自己的经历整理；下面三条目标是替你起的草，按你自己的规划改。</p>
 
       <ol class="timeline" id="timeline"></ol>
 
@@ -631,26 +673,6 @@ mark.hl{
         <li>统筹不是把活分出去就完事，最后交出去的那一份，得自己从头到尾都清楚。</li>
         <li>记录比记忆可靠。写下来的那次失败，第二次会绕开它。</li>
       </ul>
-    </section>
-
-    <!-- ----- 04 每日记录 ----- -->
-    <section class="sec" id="log" data-num="04">
-      <div class="sec-eyebrow"><span class="num">04</span><span>每日记录</span></div>
-      <h2 class="sec-title">每天做了多少，<br>格子里看得见。</h2>
-      <p class="lead">周表一周排一次，月历一个月排一次。做完一件事就在那一格打勾 —— 排的时候认真，勾的时候才踏实。下面是拍下来的原件：月历压在最底下，最近的一周在最上面。</p>
-
-      <div class="deck">
-        <div class="deck-cards" id="deckCards" role="button" tabindex="0" aria-label="点一下，翻到下一张日程表"></div>
-        <div class="deck-bar">
-          <span class="deck-tag" id="deckTag">周表</span>
-          <span class="deck-when" id="deckWhen">2026.12</span>
-          <span class="deck-count" id="deckCount">1 / 7</span>
-          <a class="deck-open" id="deckOpen" href="#" target="_blank" rel="noopener">放大看</a>
-          <button class="deck-next" id="deckNext" type="button">下一张</button>
-        </div>
-      </div>
-
-      <p class="note">点这一叠，或者按「下一张」，顺序轮着来。照片里只放我自己的排课和任务。</p>
     </section>
 
     <!-- ----- 05 一句话 ----- -->
@@ -708,15 +730,17 @@ mark.hl{
       <details class="howto">
         <summary>这份档案怎么接着改</summary>
         <ol>
-          <li>全站内容集中在页面底部 <code>&lt;script&gt;</code> 里那段 <code>DATA</code>：技能、时间线、目标、相遇，改那里的字就行。</li>
+          <li>全站内容集中在页面底部 <code>&lt;script&gt;</code> 里那段 <code>DATA</code>：证书、技能、开心、日程、时间线、目标、一句话、留言，改那里的字就行。</li>
           <li>姓名、邮箱在档案栏和页脚各出现一次，搜 <code>徐蕊</code> 或 <code>2160816709</code> 就能定位。</li>
-          <li>两张氛围图是远程地址，换成自己的：图片放进仓库的 <code>img/</code> 目录，再把 <code>src</code> 改成 <code>./img/work.jpg</code>。</li>
-          <li>04 节的日程照片在 <code>DATA.logs</code> 里，一条一张：<code>kind</code>（周表 / 月表）、<code>when</code>、<code>src</code>。照片放进 <code>img/</code>，<code>src</code> 写 <code>./img/xxx.jpg</code>；空着就显示待贴的框。</li>
+          <li>图片放进仓库的 <code>img/</code>（日程、氛围图）、<code>confidence/</code>（证书）、<code>happy/</code>（活动照片和视频）目录，<code>src</code> 写 <code>./img/xxx.jpg</code> 这样的相对路径。</li>
+          <li>01 节的日程照片在 <code>DATA.logs</code> 里，一条一张：<code>kind</code>（周表 / 月表）、<code>when</code>、<code>src</code>；月历排第一，周表按时间从近到远。</li>
+          <li>02 节「自信」：证书在 <code>DATA.certs</code>，技能在 <code>DATA.skills</code>，做成过的事直接改页面里的三条 <code>&lt;li&gt;</code>。</li>
+          <li>03 节「开心」：在 <code>DATA.happy</code> 里加一条，<code>type</code> 填 <code>photo</code> 或 <code>video</code>，配上 <code>title</code>、<code>when</code>、<code>src</code>；数组空着时显示待贴的框。</li>
           <li>05 节只有一句话，在 <code>DATA.line</code> 里：<code>text</code>（原话）、<code>from</code>（谁说的）、<code>since</code>（记了多久）、<code>note</code>（为什么记着）。</li>
           <li>06 节的留言：<code>DATA.contact.sayLink</code> 填上表单链接就换了入口（空着走邮件）；<code>DATA.quotes</code> 里加一条，页面上就多一句。</li>
           <li>配色只改文件开头的 <code>:root</code> 六个变量：<code>--paper</code>、<code>--ink</code>、<code>--pcb</code>、<code>--signal</code>、<code>--marker</code>。</li>
-          <li>不想公开的部分（目标、复盘、相遇），直接删掉对应的 <code>&lt;section&gt;</code>，再从左边目录删掉那一条。</li>
-          <li>上传：GitHub 新建仓库 → 上传 <code>index.html</code> → Settings → Pages 选 main / root。</li>
+          <li>不想公开的部分（目标、复盘、一句话），直接删掉对应的 <code>&lt;section&gt;</code>，再从左边目录删掉那一条。</li>
+          <li>上传：把 <code>index.html</code>、<code>img/</code>、<code>confidence/</code>、<code>happy/</code> 一起拖到 GitHub 仓库上传页，滚到底点绿色 <code>Commit changes</code>；Settings → Pages 选 main / root。</li>
         </ol>
       </details>
 
@@ -746,17 +770,24 @@ mark.hl{
       { name: '英语 CET-4 / CET-6 · 计算机二级', detail: '能读英文技术文档与开源项目说明', level: '已通过', tone: '' }
     ],
 
+    /* 02 自信 · 证书与荣誉。证书照片放进仓库 confidence/ 目录，这里登记文字。 */
+    certs: [
+      { name: '全国大学生数学建模竞赛 · 湖北赛区二等奖', detail: '2026 年 9 月，担任队长，负责选题、分工、统筹与最终成稿', level: '获奖', tone: 'strong' },
+      { name: '大学英语 CET-4 / CET-6', detail: '能读英文技术文档与开源项目说明', level: '已通过', tone: '' },
+      { name: '全国计算机二级', detail: '计算机基础与办公自动化能力', level: '已通过', tone: '' }
+    ],
+
     timeline: [
       { when: '2024.09 – 2025.03', title: '武汉大学 · 资源与环境科学学院', text: '入学的第一个学院。在这里读了半年，也是在这里决定换一条路 —— 往电气与自动化那边去。' },
       { when: '2025.03 – 2025.09', title: '深圳鼎校甄选，组长（兼职）', text: '客户需求即时应答，还要带新成员：集体培训加一对一辅导，让人一周内独立上手。' },
       { when: '2025.09', title: '转进电气与自动化学院', text: '从资源与环境科学学院转过来，把基础课一门门补到 4.0：高等数学、线性代数、工程制图、理论力学。' },
       { when: '2026.07 – 2026.09', title: '数模竞赛，第一次当队长', text: '统筹选题、任务分工与进度，建模和最终成稿由我自己完成：用 MATLAB 和 Linux 跑模型，靠 GitHub 找开源实现对照。最后拿到湖北赛区二等奖。' },
-      { when: '2026.12', title: '把这个站建起来', text: '把做过的事摊开，让它可以被核对。写的过程比做的时候更清楚自己会什么。' }
+      { when: '2026.12', title: '把这个站建起来', text: '把每天的记录摊开，让成长有痕迹。写的过程比做的时候更清楚自己走过哪。' }
     ],
 
     goals: [
-      { title: '拿到工业自动化方向的技术实习（施耐德这类公司优先）', crit: '有书面 offer，入职后能独立上手真实项目', due: '2027.03' },
-      { title: '把 MATLAB 从「竞赛能用」推到「工程能用」', crit: '独立做完一条采样 → 滤波 → 显示的通路', due: '2027.06' },
+      { title: '把每周的日程表坚持拍下来，攒满这一学期', crit: '每周至少一张周表、每月一张月历，不断更', due: '2027.01' },
+      { title: '每学期攒下至少 3 个能放进「自信」栏的成果', crit: '证书、作品或做成的事，都有记录可查', due: '每学期' },
       { title: '每两周写一次复盘，写完就发出去', crit: '连续八次不断', due: '持续' }
     ],
 
@@ -764,6 +795,7 @@ mark.hl{
        换图：把照片放进仓库 img/ 目录，src 写 './img/xxx.jpg'。 */
     logs: [
       { kind: '月历', when: '2026.11 · 整月', src: './img/month-2026-11.jpg' },
+      { kind: '周表', when: '2026.11.30 – 12.06', src: './img/week-20261130.jpg' },
       { kind: '周表', when: '2026.11.23 – 11.29', src: './img/week-20261123.jpg' },
       { kind: '周表', when: '2026.11.16 – 11.22', src: './img/week-20261116.jpg' },
       { kind: '周表', when: '2026.11.09 – 11.15', src: './img/week-20261109.jpg' },
@@ -771,6 +803,10 @@ mark.hl{
       { kind: '周表', when: '2026.10.26 – 11.01', src: './img/week-20261026.jpg' },
       { kind: '周表', when: '2026.10.19 – 10.25', src: './img/week-20261019.jpg' }
     ],
+
+    /* 03 开心：活动照片 / 视频。type 填 'photo' 或 'video'；
+       素材放进仓库 happy/ 目录，src 写 './happy/xxx.jpg'。数组空着时显示待贴的框。 */
+    happy: [],
 
     /* 05 节只有一句：记了很久的那句话。text 空着就显示"待写"的框。
        from 写谁说的、或哪儿读到的；since 写记了多久；note 写为什么一直记着。 */
@@ -809,6 +845,22 @@ mark.hl{
         + '</div>';
     }
     skillList.innerHTML = skillHTML;
+  }
+
+  /* ================= 自信 · 证书 ================= */
+  var certList = document.getElementById('certList');
+  if (certList) {
+    var certHTML = '';
+    for (var c = 0; c < DATA.certs.length; c++) {
+      var ce = DATA.certs[c];
+      var cChip = 'chip' + (ce.tone === 'strong' ? ' is-strong' : '');
+      certHTML += '<div class="skill">'
+        + '<div class="skill-name">' + ce.name + '</div>'
+        + '<div class="skill-detail">' + ce.detail + '</div>'
+        + '<div class="skill-level"><span class="' + cChip + '">' + ce.level + '</span></div>'
+        + '</div>';
+    }
+    certList.innerHTML = certHTML;
   }
 
   /* ================= 时间线 ================= */
@@ -921,12 +973,17 @@ mark.hl{
     }
 
     var paintDeck = function () {
+      var narrowStack = window.innerWidth <= 560;
+      var stepX = narrowStack ? 5 : 8;
+      var rotA = narrowStack ? 1.1 : 1.8;
+      var rotB = narrowStack ? -0.9 : -1.4;
       for (var i = 0; i < cardEls.length; i++) {
         var d = (i - frontIdx + cardEls.length) % cardEls.length;
+        var dd = Math.min(d, 2); /* 后面的卡片不继续外移，避免撑出横向滚动 */
         cardEls[i].style.zIndex = String(cardEls.length - d);
         cardEls[i].style.transform = d === 0
           ? 'translate(0,0) rotate(0deg)'
-          : 'translate(' + (d * 8) + 'px,' + (d * 8) + 'px) rotate(' + (d % 2 ? 1.8 : -1.4) + 'deg)';
+          : 'translate(' + (dd * stepX) + 'px,' + (dd * stepX) + 'px) rotate(' + (dd % 2 ? rotA : rotB) + 'deg)';
         cardEls[i].style.opacity = d > 2 ? '0' : '1';
         cardEls[i].setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
       }
@@ -950,7 +1007,38 @@ mark.hl{
       }
     });
     if (deckNext) deckNext.addEventListener('click', nextCard);
+    window.addEventListener('resize', paintDeck);
     paintDeck();
+  }
+
+  /* ================= 开心：照片 / 视频墙 ================= */
+  var happyWall = document.getElementById('happyWall');
+  if (happyWall) {
+    if (!DATA.happy || !DATA.happy.length) {
+      happyWall.innerHTML = '<figure class="print is-empty">'
+        + '<div class="print-img"><span class="print-empty">待贴 · EMPTY</span><span class="print-hint">活动照片 / 视频</span></div>'
+        + '<figcaption class="print-cap"><span class="print-title">开心的事还在攒</span>'
+        + '<span class="print-line">把活动照片或视频放进仓库 happy/ 文件夹，在 DATA.happy 里加一条，就会出现在这里。</span></figcaption>'
+        + '</figure>';
+    } else {
+      var hHTML = '';
+      for (var h = 0; h < DATA.happy.length; h++) {
+        var it = DATA.happy[h];
+        var media = it.src
+          ? (it.type === 'video'
+              ? '<video controls preload="metadata" src="' + it.src + '"></video>'
+              : '<img src="' + it.src + '" alt="' + (it.title || '开心时刻') + '" loading="lazy">')
+          : '<span class="print-empty">待贴 · EMPTY</span>';
+        hHTML += '<figure class="print">'
+          + '<div class="print-img">' + media + '</div>'
+          + '<figcaption class="print-cap">'
+          + (it.when ? '<span class="print-date">' + it.when + '</span>' : '')
+          + '<span class="print-title">' + (it.title || '未命名的开心') + '</span>'
+          + (it.note ? '<span class="print-line">' + it.note + '</span>' : '')
+          + '</figcaption></figure>';
+      }
+      happyWall.innerHTML = hHTML;
+    }
   }
 
   /* ================= 留言 ================= */
